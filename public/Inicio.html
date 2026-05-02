@@ -4,33 +4,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Inicio</title>
-  <link rel="stylesheet" href="/css/StyleInicio.css">
+  <title>Punto Creativo - Inicio</title>
+  <link rel="stylesheet" href="../public/css/StyleInicio.css">
 </head>
 
 <body>
   <div class="sidebar">
     <div class="logo">
-      <a href="Inicio.html"><img src="Imagenes/logo.jpeg" alt="Logo Óptica BC"></a>
+      <!-- Asegúrate de tener tu logo en esta ruta -->
+      <a href="Inicio.html"><img src="../public/Imagenes/Logo.jpeg" alt="Logo Punto Creativo"></a>
     </div>
 
-    <button onclick="window.location.href='Clientes.html'">
-      <span class="icon">👤</span>
-      <span class="text">Clientes</span>
-    </button>
-    <button onclick="window.location.href='HistorialClinico.html'">
-      <span class="icon">📋</span>
-      <span class="text">Historial Clínico</span>
+    <!-- Menú adaptado a los prototipos de Punto Creativo -->
+    <button onclick="window.location.href='Ventas.html'">
+      <span class="icon">🛒</span>
+      <span class="text">Ventas del Día</span>
     </button>
     <button onclick="window.location.href='Inventario.html'">
-      <span class="icon">🗒️</span>
+      <span class="icon">📦</span>
       <span class="text">Inventario</span>
+    </button>
+    <button onclick="window.location.href='Apartados.html'">
+      <span class="icon">🔖</span>
+      <span class="text">Apartados</span>
+    </button>
+    <button onclick="window.location.href='Historial.html'">
+      <span class="icon">📊</span>
+      <span class="text">Historial</span>
     </button>
   </div>
   
     <div class="main">
       <header>
-        <h1>Bienvenido</h1>
+        <h1>Bienvenido a Punto Creativo</h1>
         <div class="datetime">
           <div id="fecha"></div>
           <div id="hora"></div>
@@ -38,25 +44,25 @@
       </header>
 
       <div class="content">
-        <!-- Panel de avisos -->
+        <!-- Panel de avisos de stock (Cumple con RF-06) -->
         <aside class="left-content">
           <div class="avisos-box">
-            <h2>Avisos de Inventario</h2>
+            <h2>Alertas de Inventario</h2>
             <ul id="lista-avisos">
               <li class="placeholder">Cargando avisos...</li>
             </ul>
           </div>
         </aside>
 
-        <!-- Accesos y calendario -->
+        <!-- Accesos rápidos -->
         <section class="right-content">
           <div class="actions-box">
             <h2>Accesos Directos</h2>
             <div class="grid-actions">
-              <button id="NuevoCliente">Nuevo Cliente</button>
-              <button id="BuscarCliente">Buscar Cliente</button>
-              <button id="NuevoProducto">Añadir Producto</button>
-              <button id="BuscarProducto">Buscar Producto</button>
+              <button id="BtnNuevaVenta">Nueva Venta</button>
+              <button id="BtnNuevoApartado">Nuevo Apartado</button>
+              <button id="BtnNuevoProducto">Añadir Producto</button>
+              <button id="BtnCorteCaja">Corte de Caja</button>
             </div>
           </div>
 
@@ -68,7 +74,7 @@
       </div>
     </div>
 
-    <script src="/js/JSInicio.js"></script>
+    <script src="../public/js/JSInicio.js"></script>
 </body>
 
 </html>

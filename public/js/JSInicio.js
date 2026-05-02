@@ -1,4 +1,4 @@
-// Reloj y fecha en tiempo real (formato unificado en todas las interfaces)
+// Reloj y fecha en tiempo real
 function updateClock() {
   const now = new Date();
   const date = now.toLocaleDateString('es-MX');
@@ -17,52 +17,51 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-document.getElementById("NuevoCliente").addEventListener("click", function () {
-  window.location.href = "AñadirCliente.html";
+// Botones de accesos directos de Punto Creativo
+document.getElementById("BtnNuevaVenta").addEventListener("click", function () {
+  window.location.href = "Ventas.html";
 });
 
-document.getElementById("BuscarCliente").addEventListener("click", function () {
-  window.location.href = "Clientes.html";
+document.getElementById("BtnNuevoApartado").addEventListener("click", function () {
+  window.location.href = "Apartados.html";
 });
 
-document.getElementById("NuevoProducto").addEventListener("click", function () {
+document.getElementById("BtnNuevoProducto").addEventListener("click", function () {
   window.location.href = "AñadirProducto.html";
 });
-document.getElementById("BuscarProducto").addEventListener("click", function () {
-  window.location.href = "Inventario.html";
+
+document.getElementById("BtnCorteCaja").addEventListener("click", function () {
+  window.location.href = "Historial.html";
 });
 
+// Alertas de inventario
 async function cargarAvisos() {
     const lista = document.getElementById('lista-avisos');
-    lista.innerHTML = '<li class="placeholder">Verificando inventario...</li>';
+    lista.innerHTML = '<li class="placeholder">Verificando stock de artículos...</li>';
 
     try {
-        // 1. Llamamos a nuestra ruta real del backend
         const res = await fetch('/api/avisos/stock-bajo');
         
         if (!res.ok) throw new Error('Error de red');
         
         const productos = await res.json();
 
-        // 2. Limpiamos la lista
         lista.innerHTML = '';
 
-        // 3. Si no hay productos bajos, mostramos mensaje verde
         if (productos.length === 0) {
-            lista.innerHTML = '<li class="placeholder" style="color: green;">Sin alertas de inventario.</li>';
+            lista.innerHTML = '<li class="placeholder" style="color: green;">Inventario estable. Sin alertas.</li>';
             return;
         }
 
-        // 4. Si hay productos, creamos las alertas
         productos.forEach(prod => {
             const li = document.createElement('li');
             
-            // Estilo crítico si el stock es 0
             const estilo = prod.stock === 0 ? 'color: red; font-weight: bold;' : 'color: #d9534f;';
 
+            // Cambiado a prod.nombre para artículos de papelería
             li.innerHTML = `
                 <span style="${estilo}">
-                    <strong>${prod.marca}</strong>
+                    <strong>${prod.nombre}</strong>
                 </span>
                 <br>
                 <span style="font-size: 0.9em; color: #555;">
@@ -70,7 +69,6 @@ async function cargarAvisos() {
                 </span>
             `;
             
-            // Estilo básico para separar items
             li.style.marginBottom = "10px";
             li.style.borderBottom = "1px solid #eee";
             li.style.paddingBottom = "5px";
@@ -80,11 +78,10 @@ async function cargarAvisos() {
 
     } catch (err) {
         console.error('Error cargando avisos:', err);
-        lista.innerHTML = '<li class="placeholder">Error al cargar avisos.</li>';
+        lista.innerHTML = '<li class="placeholder">Error al conectar con la base de datos.</li>';
     }
 }
 
-// Ejecutar al cargar la página
 document.addEventListener('DOMContentLoaded', () => {
     cargarAvisos();
 });
