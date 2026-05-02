@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial Clínico</title>
+    <link rel="stylesheet" href="/css/StyleHistorialClinico.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">
+            <a href="Inicio.html"><img src="Imagenes/logo.jpeg" alt="Logo Óptica BC"></a>
+        </div>
+        <button onclick="window.location.href='Clientes.html'">
+            <span class="icon">👤</span>
+            <span class="text">Clientes</span>
+        </button>
+        <button onclick="window.location.href='HistorialClinico.html'">
+            <span class="icon">📋</span>
+            <span class="text">Historial Clínico</span>
+        </button>
+        <button onclick="window.location.href='Inventario.html'">
+            <span class="icon">🗒️</span>
+            <span class="text">Inventario</span>
+        </button>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HEADER -->
+        <header>
+            <div class="header-left">
+                <h1>Historial Clínico</h1>
+            </div>
+            <div class="clock-container">
+                <span id="date"></span><br>
+                <span id="time"></span>
+            </div>
+        </header>
+
+        <div class="content-area">
+
+            <!-- SEARCH BAR -->
+            <section class="search-container">
+                <input id="searchInput" type="text" placeholder="Búsqueda de cliente">
+                <button id="btnSearch" class="btn-search">🔍</button>
+                <button id="btnAdd" class="btn-add">Agregar Historial Clínico</button>
+            </section>
+
+            <section class="date-filter-container">
+                <label id="Filtrarporfecha">Filtrar por fecha:</label>
+
+                <input type="date" id="fechaInicio">
+                <span style="font-weight: bold;">a</span>
+                <input type="date" id="fechaFin">
+
+                <button id="btnFiltrarFecha">Ver Consultas</button>
+            </section>
+
+            <div id="listaResultados" class="resultados-busqueda"></div>
+
+            <section class="patient-info" id="seccionDatos">
+                <h2 id="nombreClienteDisplay">Nombre del cliente</h2>
+                <div id="cabo1">
+                    <strong>Consultas Disponibles:</strong><br>
+                    <div id="contenedorFechas"></div>
+                </div>
+            </section>
+
+
+            <div id="contenedorTablas">
+                <!-- TABLA 1: Antecedentes -->
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Antecedentes Patológicos</h3>
+                    </div>
+                    <table>
+                        <tr>
+                            <th>Personales</th>
+                            <th>No Personales</th>
+                        </tr>
+                        <tr>
+                            <td id="td_ant_pers"></td>
+                            <td id="td_ant_no_pers"></td>
+                        </tr>
+                    </table>
+                </section>
+
+                <!-- TABLA 2: Síntomas -->
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Síntomas</h3>
+                    </div>
+                    <table>
+                        <tr>
+                            <th>Visión Borrosa</th>
+                            <th>Operaciones Oculares</th>
+                            <th>Ojos Rojos</th>
+                            <th>Dolor de cabeza</th>
+                            <th>Lagrimeo</th>
+                        </tr>
+                        <tr>
+                            <td id="td_sin_vision"></td>
+                            <td id="td_sin_oper"></td>
+                            <td id="td_sin_rojos"></td>
+                            <td id="td_sin_cabeza"></td>
+                            <td id="td_sin_lagri"></td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Agudeza Visual Sin Corrección</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Ojo</th>
+                                <th>Visión Lejana (20/__)</th>
+                                <th>Visión Cercana (20/__)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OD</strong></td>
+                                <td id="td_av_sin_lod"></td>
+                                <td id="td_av_sin_cod"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>OI</strong></td>
+                                <td id="td_av_sin_loi"></td>
+                                <td id="td_av_sin_coi"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>AO</strong></td>
+                                <td id="td_av_sin_lao"></td>
+                                <td id="td_av_sin_cao"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Agudeza Visual con Lentes</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Ojo</th>
+                                <th>Visión Lejana (20/__)</th>
+                                <th>Visión Cercana (20/__)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OD</strong></td>
+                                <td id="td_av_con_lod"></td>
+                                <td id="td_av_con_cod"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>OI</strong></td>
+                                <td id="td_av_con_loi"></td>
+                                <td id="td_av_con_coi"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>AO</strong></td>
+                                <td id="td_av_con_lao"></td>
+                                <td id="td_av_con_cao"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- TABLA 5: Graduación del Paciente -->
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Graduación de Paciente</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ojo</th>
+                                <th>ESF</th>
+                                <th>CYL</th>
+                                <th>EJE</th>
+                                <th>ADD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OD</strong></td>
+                                <td id="td_grant_esf_od"></td>
+                                <td id="td_grant_cyl_od"></td>
+                                <td id="td_grant_eje_od"></td>
+                                <td id="td_grant_add_od"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>OI</strong></td>
+                                <td id="td_grant_esf_oi"></td>
+                                <td id="td_grant_cyl_oi"></td>
+                                <td id="td_grant_eje_oi"></td>
+                                <td id="td_grant_add_oi"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- TABLA 6: Graduación Actual -->
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Graduación Actual</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ojo</th>
+                                <th>ESF</th>
+                                <th>CYL</th>
+                                <th>EJE</th>
+                                <th>ADD</th>
+                                <th>DIP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OD</strong></td>
+                                <td id="td_gract_esf_od"></td>
+                                <td id="td_gract_cyl_od"></td>
+                                <td id="td_gract_eje_od"></td>
+                                <td id="td_gract_add_od"></td>
+                                <td rowspan="2" id="td_gract_dip"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>OI</strong></td>
+                                <td id="td_gract_esf_oi"></td>
+                                <td id="td_gract_cyl_oi"></td>
+                                <td id="td_gract_eje_oi"></td>
+                                <td id="td_gract_add_oi"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Lentes de Graduación</h3>
+                    </div>
+                    <table>
+                        <tr>
+                            <th>Categoría</th>
+                        </tr>
+                        <tr>
+                            <td id="td_lentes_cat"></td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Tratamiento</h3>
+                    </div>
+                    <table>
+                        <tr>
+                            <th>Tipo</th>
+                        </tr>
+                        <tr>
+                            <td id="td_tratam_tipo"></td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Venta</h3>
+                    </div>
+                    <table>
+                        <tr>
+                            <th>Modelo comprado</th>
+                            <th>Tipo de material</th>
+                            <th>Cantidad pagada</th>
+                        </tr>
+                        <tbody id="tbody_historial_venta">
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="table-section">
+                    <div class="section-title">
+                        <h3>Observaciones de la consulta</h3>
+                    </div>
+                    <table>
+                        <tr>
+                            <th>Observaciones</th>
+                        </tr>
+                        <tr>
+                            <td id="td_observaciones"></td>
+                        </tr>
+                    </table>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/JsHistorialClinico.js"></script>
+</body>
+
+</html>

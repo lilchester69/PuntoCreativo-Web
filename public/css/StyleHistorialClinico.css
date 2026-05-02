@@ -1,0 +1,467 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #e9ecee;
+  /* ligero gris de fondo */
+  margin: 0;
+  color: #333;
+}
+
+/* Asegurar que todos los controles y textos usen Poppins */
+button,
+input,
+select,
+textarea,
+table,
+th,
+td {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* pesos y tamaños coherentes con la pantalla 'Agregar Cliente' */
+header h1,
+.section-title h3,
+.patient-info h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+.btn-add,
+.btn-edit {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+/* Layout */
+/* Layout */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  display: flex;
+
+  flex-direction: column;
+  gap: 80px;
+  background: #44e6d8;
+  padding: 28px 18px;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.sidebar button {
+  width: 100%;
+  border: none;
+  background-color: white;
+  border-radius: 10px;
+  color: #000;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.sidebar button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar button .icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.logo {
+  width: 100%;
+  height: 120px;
+  background-color: #36c7ba;
+  /* Fondo más oscuro */
+  border-radius: 10px;
+  /* Esquinas redondeadas */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  /* La hace circular */
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+main {
+  margin-left: 300px;
+  /* ancho sidebar + gap */
+  padding: 18px 36px 60px 36px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #40dfcf;
+  /* barra superior mint */
+  padding: 18px 22px;
+  border-radius: 10px;
+  margin: 10px 0 22px 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #052525;
+}
+
+/* Reloj */
+.clock-container {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: #071212;
+}
+
+
+/* Buscador */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 18px 0;
+}
+
+.search-container input {
+  width: 52%;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  background: #f5f5f5;
+  font-size: 18px;
+  outline: none;
+}
+
+.btn-search {
+  font-size: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #00a7e6;
+}
+
+.btn-add {
+  background-color: #005A9C;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.btn-add:hover {
+  background-color: #34d6c6;
+}
+
+.btn-add.large {
+  width: 320px;
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+
+/* Tablas */
+.tabla-container {
+  width: 100%;
+  margin: 0 auto 40px;
+  text-align: left;
+}
+
+.tabla-container-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabla-container h2 {
+  color: #40E0D0;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.btn-edit {
+  background-color: rgb(255, 228, 228);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-edit:hover {
+  background-color: rgb(255, 209, 209);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+th {
+  background-color: #F1F3F5;
+}
+
+/* Secciones de tablas */
+.table-section {
+  width: 100%;
+  margin: 18px 0;
+}
+
+/* Tarjeta central con formulario */
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 28px 36px;
+  margin: 6px 0 60px 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  max-width: 980px;
+}
+
+/* Tarjeta central con formulario */
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 28px 36px;
+  margin: 6px 0 60px 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  max-width: 980px;
+}
+
+.client-form {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form-row label {
+  font-weight: 700;
+  color: #111;
+}
+
+.form-row input[type="text"],
+.form-row input[type="date"],
+.form-row input[type="number"] {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d6d6d6;
+  font-size: 15px;
+}
+
+.form-row.actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* pequeña separación inferior para el layout */
+main {
+  padding-bottom: 80px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title h3 {
+  font-weight: 600;
+  color: #555;
+}
+
+.btn-edit {
+  background-color: #FDEBCF;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-edit:hover {
+  background-color: #E5E7EB;
+}
+
+.content-area {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  overflow-y: auto; 
+}
+
+#contenedorFechas {
+  margin-top: 5px;
+  display: flex;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+#seccionDatos {
+  display: none;
+  /* Se mostrará con JS */
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f4f4f4;
+  border-radius: 8px;
+}
+
+#cabo1 {
+  margin-top: 10px;
+}
+
+#contenedorTablas {
+  display: none;
+}
+
+.fecha-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  margin-right: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.fecha-btn.active {
+  background: #0056b3;
+  font-weight: bold;
+  border: 2px solid #003d80;
+}
+
+.resultados-busqueda {
+  background: #f9f9f9;
+  padding: 10px;
+  border: 1px solid #ddd;
+  margin-top: 5px;
+  display: none;
+}
+
+.cliente-item {
+  padding: 5px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.cliente-item:hover {
+  background: #eef;
+}
+
+.fecha-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  margin-right: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.fecha-btn.active {
+  background: #0056b3;
+  font-weight: bold;
+  border: 2px solid #003d80;
+}
+
+.resultados-busqueda {
+  background: #f9f9f9;
+  padding: 10px;
+  border: 1px solid #ddd;
+  margin-top: 5px;
+  display: none;
+}
+
+.cliente-item {
+  padding: 5px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.cliente-item:hover {
+  background: #eef;
+}
+
+.date-filter-container {
+  margin-top: 10px;
+  background: #f1f3f5;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#Filtrarporfecha {
+  font-weight: bold;
+  color: #555;
+}
+
+#fechaInicio {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc
+}
+
+#fechaFin {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+#btnFiltrarFecha {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+#td_gract_dip{
+  vertical-align: middle; background-color: #f9f9f9;
+} 

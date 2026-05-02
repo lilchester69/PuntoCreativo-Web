@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Añadir Nuevo Producto</title>
+  <link rel="stylesheet" href="/css/StyleAñadirProducto.css">
+  <script defer src="/js/JSAñadirProducto.js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">
+      <a href="Inicio.html"><img src="Imagenes/logo.jpeg" alt="Logo Óptica BC"></a>
+    </div>
+    <button onclick="window.location.href='Clientes.html'">
+      <span class="icon">👤</span>
+      <span class="text">Clientes</span>
+    </button>
+    <button onclick="window.location.href='HistorialClinico.html'">
+      <span class="icon">📋</span>
+      <span class="text">Historial Clínico</span>
+    </button>
+    <button onclick="window.location.href='Inventario.html'">
+      <span class="icon">🗒️</span>
+      <span class="text">Inventario</span>
+    </button>
+    
+  </div>
+
+  <div class="main">
+    <header>
+      <h1>Añadir Nuevo Producto</h1>
+      <div class="datetime">
+        <div id="date"></div>
+        <div id="time"></div>
+      </div>
+    </header>
+
+    <div class="content">
+      <form id="formProducto">
+        <label for="marca">Marca:</label>
+        <input type="text" id="marca" name="marca" required>
+
+        <label for="piezas">Piezas:</label>
+        <input type="number" id="piezas" name="piezas" required>
+
+        <select id="categoria" name="categoria" required>
+            <option value="" disabled selected>Seleccione una categoría</option>
+            <option value="Armazon Linea">Armazón de Línea</option>
+            <option value="Armazon linea Bodega">Armazón de Línea (Bodega)</option>
+            <option value="Armazon promocion">Armazón Promoción</option>
+            <option value="Armazon promocion bodega">Armazón Promoción (Bodega)</option>
+            <option value="Articulos Auxiliares">Artículos Auxiliares</option>
+        </select>
+
+        <button type="submit">Añadir Producto</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
